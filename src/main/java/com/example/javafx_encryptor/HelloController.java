@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextFlow;
+import java.util.function.Function;
 
 public class HelloController {
     public static void showResult(TextFlow outputFlow, String inputStr) {
@@ -15,25 +16,18 @@ public class HelloController {
 
     @FXML
     private Label welcomeText;
-
     @FXML
     private Label welcomeText1;
-
     @FXML
     private Label welcomeText11;
-
     @FXML
     private Label welcomeText111;
-
     @FXML
     private Label welcomeText1111;
-
     @FXML
     private Label welcomeText1112;
-
     @FXML
     private Label welcomeText1113;
-
     @FXML
     private Label welcomeText2;
 
@@ -51,37 +45,54 @@ public class HelloController {
     private TextField inputSixth;
 
     @FXML
-    private TextFlow outputFirst;
+    private Label outputFirst;
     @FXML
-    private TextFlow outputSecond;
+    private Label outputSecond;
     @FXML
-    private TextFlow outputThird;
+    private Label outputThird;
     @FXML
-    private TextFlow outputFourth;
+    private Label outputFourth;
     @FXML
-    private TextFlow outputFifth;
+    private Label outputFifth;
     @FXML
-    private TextFlow outputSixth;
+    private Label outputSixth;
     //
     //
-    Encryption encryption = new Encryption();
-    //
+    private final Encryption encryption = new Encryption();
+
     @FXML
     void onHelloButtonClick(ActionEvent event) {
-        String textInputFirst  = inputFirst.getText();
-        String textInputSecond = inputSecond.getText();
-        String textInputThird  = inputThird.getText();
-        String textInputFourth = inputFourth.getText();
-        String textInputFifth  = inputFifth.getText();
-        String textInputSixth  = inputSixth.getText();
-        //
-        //
-        showResult(outputFirst, encryption.FirstMethod(textInputFirst));
-        showResult(outputSecond, encryption.FirstMethod(textInputSecond));
-        showResult(outputThird, encryption.FirstMethod(textInputThird));
-        showResult(outputFourth, encryption.FirstMethod(textInputFourth));
-        showResult(outputFifth, encryption.FirstMethod(textInputFifth));
-        showResult(outputSixth, encryption.FirstMethod(textInputSixth));
+
+        encryptAndDisplay(inputFirst, outputFirst,
+                encryption::FirstMethod);
+
+        encryptAndDisplay(inputSecond, outputSecond,
+                encryption::SecondMethod);
+
+        encryptAndDisplay(inputThird, outputThird,
+                encryption::ThirdMethod);
+
+        encryptAndDisplay(inputFourth, outputFourth,
+                encryption::FourthMethod);
+
+        encryptAndDisplay(inputFifth, outputFifth,
+                encryption::FifthMethod);
+
+        encryptAndDisplay(inputSixth, outputSixth,
+                encryption::SixthMethod);
+    }
+
+    private void encryptAndDisplay(
+            TextField input,
+            Label output,
+            Function<String, String> method) {
+
+        try {
+            String result = method.apply(input.getText());
+            output.setText(result);
+        } catch (IllegalArgumentException e) {
+            output.setText(e.getMessage());
+        }
     }
 
 }

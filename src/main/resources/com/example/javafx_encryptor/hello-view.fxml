@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.TextFlow?>
+<?import javafx.scene.layout.StackPane?>
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.javafx_encryptor.HelloController">
     <padding>
@@ -45,12 +46,57 @@
           <Label fx:id="welcomeText1113" prefHeight="18.0" prefWidth="106.0" text="Sixth algorithm" GridPane.rowIndex="7" />
           <Label fx:id="welcomeText2" prefHeight="18.0" prefWidth="106.0" text="Result" GridPane.columnIndex="2" />
 
-          <TextFlow fx:id="outputFirst"  prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-          <TextFlow fx:id="outputSecond" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-          <TextFlow fx:id="outputThird"  prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-          <TextFlow fx:id="outputFourth" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="5" />
-          <TextFlow fx:id="outputFifth"  prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="6" />
-          <TextFlow fx:id="outputSixth"  prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+          <!--
+            <TextFlow fx:id="outputFirst"  prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+          -->
+          <Label fx:id="outputFirst"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="2"
+                 style="-fx-padding: 0 0 0 10;"
+          />
+          <Label fx:id="outputSecond"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="3"
+                 style="-fx-padding: 0 0 0 10;"
+          />
+          <Label fx:id="outputThird"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="4"
+                 style="-fx-padding: 0 0 0 10;"
+          />
+          <Label fx:id="outputFourth"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="5"
+                 style="-fx-padding: 0 0 0 10;"
+          />
+          <Label fx:id="outputFifth"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="6"
+                 style="-fx-padding: 0 0 0 10;"
+          />
+          <Label fx:id="outputSixth"
+                 prefHeight="200.0" prefWidth="200.0"
+                 alignment="CENTER_LEFT"
+                 textAlignment="LEFT"
+                 wrapText="true"
+                 GridPane.columnIndex="2" GridPane.rowIndex="7"
+                 style="-fx-padding: 0 0 0 10;"
+          />
 
           <TextField fx:id="inputFirst"  promptText="Введите текст" GridPane.columnIndex="1" GridPane.rowIndex="2" />
           <TextField fx:id="inputSecond" promptText="Введите текст" GridPane.columnIndex="1" GridPane.rowIndex="3" />
